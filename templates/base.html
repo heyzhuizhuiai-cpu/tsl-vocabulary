@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="zh-Hant" data-image-stretch="{{ image_stretch }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#206355">
+  <link rel="icon" href="{{ url_for('favicon') }}" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="{{ url_for('static', filename='brand/logo-app-icon.svg') }}">
+  <link rel="icon" type="image/png" sizes="32x32" href="{{ url_for('static', filename='brand/logo-app-icon-32.png') }}">
+  <link rel="icon" type="image/png" sizes="16x16" href="{{ url_for('static', filename='brand/logo-app-icon-16.png') }}">
+  <link rel="apple-touch-icon" href="{{ url_for('static', filename='brand/apple-touch-icon.png') }}">
+  <link rel="manifest" href="{{ url_for('static', filename='brand/site.webmanifest') }}">
+  <meta name="description" content="掌心有語：搜尋臺灣手語教材詞彙，慢速觀看示範影片，並用看影片選詞的方式練習。">
+  <title>{% block title %}掌心有語｜臺灣手語詞彙學習{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='styles.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock %}">
+  <a class="skip-link" href="#main">跳到主要內容</a>
+  <header class="topbar">
+    <a class="brand" href="{{ url_for('index') }}"><img class="brand-logo" src="{{ url_for('static', filename='brand/logo-app-icon.svg') }}" alt="" width="40" height="40"><span>掌心有語<small>臺灣手語學習</small></span></a>
+    {% set section = request.endpoint %}
+    <nav class="top-nav" aria-label="主要導覽">
+      <a href="{{ url_for('index') }}#chapters"{% if section in ('unit_page', 'vocabulary_detail') %} class="is-current" aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 12 6c3.5-2 6.5-2 9-.5V19c-2.5-1.5-5.5-1.5-9 .5-3.5-2-6.5-2-9-.5z"/><path d="M12 6v13.5"/></svg>
+        <span>學習章節</span>
+      </a>
+      <a href="{{ url_for('quiz_page') }}"{% if section == 'quiz_page' %} class="is-current" aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l2.5 2.5M9.5 2.5h5"/></svg>
+        <span>3 分鐘練習</span>
+      </a>
+      <a href="{{ url_for('sentence_page') }}"{% if section == 'sentence_page' %} class="is-current" aria-current="page"{% endif %}>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5h16v10H10l-4.5 4v-4H4z"/><path d="M8 9.5h8M8 12.5h5"/></svg>
+        <span>句子查詞</span>
+      </a>
+      <a href="{{ url_for('index') }}#review-log">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.5 3.5h11v17l-5.5-4-5.5 4z"/></svg>
+        <span>複習紀錄</span>
+      </a>
+    </nav>
+  </header>
+  <main id="main" class="{% block main_class %}shell{% endblock %}">
+    {% block content %}{% endblock %}
+  </main>
+  <footer>
+    <p class="source-disclaimer">教材來源：臺灣手語教材資源網（教育部國民及學前教育署委託，國立和美實驗學校承辦；總編輯張榮興）。授權尚待確認，動作描述待教師覆核。句子查詞另連結至教材第 6–12 冊與教育部常用手語辭典的官方影片（本站不保存這些影片）。</p>
+    <span>學習與複習紀錄只存在你目前使用的瀏覽器，換裝置或清除瀏覽資料後會消失。</span>
+    <span>掌心有語 · v1.1</span>
+  </footer>
+  {% block scripts %}<script src="{{ url_for('static', filename='app.js') }}" defer></script>{% endblock %}
+</body>
+</html>

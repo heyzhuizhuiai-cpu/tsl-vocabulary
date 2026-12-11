@@ -1,0 +1,94 @@
+{% extends "base.html" %}
+{% block title %}句子查詞｜掌心有語{% endblock %}
+{% block main_class %}shell quiz-shell sentence-shell{% endblock %}
+{% block content %}
+<div class="quiz-heading">
+  <p class="eyebrow">文字分析 · 教材第 1–12 冊＋{{ dictionary_name }}</p>
+  <h1>句子查詞</h1>
+  <p>輸入一句想表達的中文，系統會拆成手語詞：第 1–5 冊的詞連到本站的示範影片；第 6–12 冊和{{ dictionary_name }}的詞，連到官方影片。</p>
+</div>
+
+<form class="sentence-form" action="{{ url_for('sentence_page') }}" method="get" role="search">
+  <label for="sentence-input" class="sr-only">想表達的中文句子</label>
+  <input id="sentence-input" name="s" value="{{ sentence or '' }}" maxlength="{{ limit }}" placeholder="例如：明天下雨，我們不去動物園" autocomplete="off">
+  <button type="submit">拆成手語詞</button>
+</form>
+<div class="sentence-examples" aria-label="範例句子">
+  <span>試試看：</span>
+  {% for example in examples %}<a href="{{ url_for('sentence_page', s=example) }}">{{ example }}</a>{% endfor %}
+</div>
+
+{% if result and not result.ok %}
+<p class="alert" role="alert">{{ result.error }}</p>
+{% elif result %}
+<section class="sentence-result" aria-live="polite">
+  <p class="sentence-summary">找到 <strong>{{ result.found_count }}</strong> 個手語詞：本站教材 {{ result.textbook_count }} 個、教材第 6–12 冊 {{ result.link_count }} 個、辭典 {{ result.dictionary_count }} 個{% if result.unknown_count %}；<strong class="is-missing">{{ result.unknown_count }}</strong> 個片段查不到{% endif %}。句子內容涵蓋 {{ result.coverage }}%。</p>
+  <ol class="sentence-tokens">
+    {% for token in result.tokens %}
+    {% if token.type in ('word', 'alias') %}
+    <li class="token is-word">
+      <a href="{{ url_for('vocabulary_detail', vocabulary_id=token.item.id) }}">
+        <span class="token-step">{{ loop.index }}</span>
+        <strong>{{ token.item.word }}</strong>
+        {% if token.type == 'alias' %}<small>句中寫作「{{ token.text }}」</small>{% endif %}
+        <small>第 {{ token.item.book }} 冊 · {{ token.item.unit_name }}</small>
+        <span class="token-go">{% if token.item.video_path %}▶ 看影片{% else %}看說明{% endif %}</span>
+      </a>
+    </li>
+    {% elif token.type == 'link' %}
+    <li class="token is-link">
+      <span class="token-step">{{ loop.index }}</span>
+      <strong>{{ token.text }}</strong>
+      <small class="link-badge">教材第 {{ token.videos|map(attribute='book')|unique|join('、') }} 冊</small>
+      {% for video in token.videos %}
+      <a class="link-video" href="{{ video.video_url }}" target="_blank" rel="noopener">▶ 看教材影片<small>第 {{ video.book }} 冊 · {{ video.unit_name }}{% if video.word != token.text %} ·「{{ video.word }}」{% endif %}</small><span class="sr-only">（另開新視窗）</span></a>
+      {% endfor %}
+    </li>
+    {% elif token.type == 'dict' %}
+    <li class="token is-dict">
+      <span class="token-step">{{ loop.index }}</span>
+      <strong>{{ token.text }}</strong>
+      <small class="dict-badge">{{ dictionary_name }}</small>
+      {% for sense in token.senses %}
+      <a class="dict-sense" href="{{ sense.video_url }}" target="_blank" rel="noopener">▶ 看官方影片{% if token.senses|length > 1 %}（{{ sense.categories }}）{% endif %}{% if sense.variant_count|int > 1 %}<small>有 {{ sense.variant_count }} 種打法</small>{% endif %}<span class="sr-only">（另開新視窗）</span></a>
+      {% endfor %}
+      <a class="dict-source" href="{{ token.senses[0].source_url }}" target="_blank" rel="noopener">辭典分類頁 ↗</a>
+    </li>
+    {% elif token.type == 'skip' %}
+    <li class="token is-skip"><span class="token-step">{{ loop.index }}</span><strong>{{ token.text }}</strong><small>中文虛詞，教材沒有對應手勢</small></li>
+    {% else %}
+    <li class="token is-unknown"><span class="token-step">{{ loop.index }}</span><strong>{{ token.text }}</strong><small>教材 12 冊和辭典都查不到{% if result.grammar_hints and token.text in result.grammar_hints[0].absorbed %}，在下方句型裡不另外比{% endif %}</small>
+      {% if token.suggestions %}<span class="token-suggest">相近的詞：{% for row in token.suggestions %}<a href="{{ url_for('vocabulary_detail', vocabulary_id=row.id) }}">{{ row.word }}</a>{% endfor %}</span>{% endif %}
+    </li>
+    {% endif %}
+    {% endfor %}
+  </ol>
+  {% for hint in result.grammar_hints %}
+  <div class="grammar-hint">
+    <p class="grammar-title">教材句型：{{ hint.meaning|replace('的表達方式。', '')|replace('的表達方法。', '') }}<span>{{ hint.formula }}</span></p>
+    {% if hint.sequence %}
+    <ol class="grammar-sequence">{% for word in hint.sequence %}<li>{{ word }}</li>{% endfor %}</ol>
+    <p class="grammar-source">句中有「{{ hint.trigger }}」，依{{ hint.source }}排出參考語序{% if hint.absorbed %}；中文的「{{ hint.absorbed|join('、') }}」不另外比{% endif %}。請以<a href="{{ hint.url }}" target="_blank" rel="noopener">教材範例影片 ↗</a>與老師說明為準。</p>
+    {% else %}
+    <p class="grammar-source">句中有「{{ hint.trigger }}」，可能會用到{{ hint.source }}。這個句型的語序要看句子內容，系統不自動排列，請參考<a href="{{ hint.url }}" target="_blank" rel="noopener">教材範例 ↗</a>。</p>
+    {% endif %}
+  </div>
+  {% endfor %}
+  <div class="sentence-note">
+    <div class="ai-labels"><span>{{ result.label }}</span><span>{{ result.review_label }}</span></div>
+    <p>這是逐詞對照，不是正式翻譯：臺灣手語有自己的語法，詞序、表情和空間位置都可能和中文不同。查不到的詞不會自行生成手勢。第 6–12 冊與辭典的詞連到官方影片，本站不保存這些影片。請以教材與辭典影片為準，並向老師或聾人朋友確認。</p>
+  </div>
+</section>
+{% endif %}
+
+<section class="sentence-how">
+  <h2>系統怎麼拆句子？</h2>
+  <ol>
+    <li><strong>斷句：</strong>依標點和空白把輸入分成幾段。</li>
+    <li><strong>斷詞：</strong>把本站教材的 {{ word_count }} 個詞（第 1–5 冊）、教材第 6–12 冊的 {{ link_count }} 個詞和{{ dictionary_name }}的 {{ dictionary_count }} 個詞合在一起做「最長比對」，從左到右每次取最長的相符詞；一樣長時依這個順序優先。例如「對不起」不會被拆成「對」＋「不」＋「起」。</li>
+    <li><strong>標記：</strong>中文虛詞（的、了、嗎…）標為跳過；兩邊都查不到的片段如實標示，並推薦教材裡相近的詞。</li>
+    <li><strong>句型：</strong>比對教材第 9–12 冊公布的 40 個句型。像「人＋做某事＋不」這類把某個詞放到句尾的句型，會排出參考語序；其他句型只提示公式和教材範例連結。</li>
+    <li><strong>輸出：</strong>第 1–5 冊的詞連到本站詞彙頁；第 6–12 冊連到教材官方影片的對應秒數；辭典的詞連到教育部影片。不產生任何新的手勢描述。</li>
+  </ol>
+</section>
+{% endblock %}

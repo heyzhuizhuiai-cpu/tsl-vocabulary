@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% from "_macros.html" import word_card %}
+{% block title %}掌心有語｜臺灣手語詞彙查詢{% endblock %}
+{% block content %}
+<section class="hero">
+  <div class="hero-copy">
+    <p class="eyebrow">臺灣手語 · 教材詞彙</p>
+    <h1>把每一次好奇，<br>變成理解的開始。</h1>
+    <p class="hero-text">搜尋教材詞彙，用慢速和鏡像模式看懂手語影片，再用 3 分鐘練習記起來。</p>
+    <div class="hero-actions">
+      <a class="hero-button hero-button-primary" href="{{ url_for('quiz_page') }}">開始 3 分鐘練習 <span aria-hidden="true">→</span></a>
+      {% if first_chapter %}
+      <a class="hero-button hero-button-secondary" id="hero-next-step"
+         href="{{ url_for('unit_page', book=first_chapter.book, unit=first_chapter.unit) }}"
+         data-review-href="{{ url_for('quiz_page', mode='review') }}">從第 {{ first_chapter.unit }} 單元開始</a>
+      {% endif %}
+    </div>
+  </div>
+
+  {% if daily %}
+  <div class="hero-feature">
+    <article class="daily-card player" aria-labelledby="daily-word">
+      <header class="daily-head">
+        <p class="daily-label">今日一詞</p>
+        <h2 id="daily-word">{{ daily.word }}</h2>
+      </header>
+      <div class="video-frame">
+        {% set timing = video_timing(daily) %}
+        <video data-learning-video data-daily-video data-start="{{ timing.start }}"{% if timing.end %} data-end="{{ timing.end }}"{% endif %} muted playsinline preload="metadata" aria-label="「{{ daily.word }}」手語示範影片">
+          <source src="{{ url_for('media', filename=daily.video_path) }}#t={{ timing.start }}" type="video/mp4">
+        </video>
+      </div>
+      <div class="player-tools compact daily-tools" data-player-tools>
+        <button type="button" class="tool" data-action="play">▶ 播放</button>
+        <button type="button" class="tool" data-speed="0.5">0.5×</button>
+        <button type="button" class="tool" data-speed="1">1×</button>
+        <button type="button" class="tool" data-action="mirror" aria-pressed="false">⇋ 鏡像</button>
+      </div>
+      <a class="daily-link" href="{{ url_for('vocabulary_detail', vocabulary_id=daily.id) }}">看動作說明與圖解 <span aria-hidden="true">→</span></a>
+    </article>
+  </div>
+  {% endif %}
+</section>
+
+<section class="search-panel" aria-labelledby="search-title">
+  <div class="section-kicker">詞彙探索 <span>{{ total_count }} 個教材詞彙 · {{ chapters|length }} 個單元</span></div>
+  <h2 id="search-title">你想學哪個詞？</h2>
+  <form class="search-form" action="{{ url_for('index') }}" method="get" role="search">
+    <label class="sr-only" for="query">輸入詞彙</label>
+    <span class="search-icon" aria-hidden="true">⌕</span>
+    <input id="query" name="q" type="search" value="{{ query }}" maxlength="100" placeholder="試試看：早安、謝謝、吃" autocomplete="off" enterkeyhint="search">
+    <button type="submit">搜尋 <span aria-hidden="true">→</span></button>
+  </form>
+  <form class="browse-form" action="{{ url_for('index') }}" method="get">
+    <label for="book">或依教材單元瀏覽</label>
+    <select id="book" name="book">
+      <option value="">全部冊別</option>
+      {% for book in books %}<option value="{{ book }}" {% if selected_book == book %}selected{% endif %}>第 {{ book }} 冊</option>{% endfor %}
+    </select>
+    <label class="sr-only" for="unit">選擇單元</label>
+    <select id="unit" name="unit">
+      <option value="">全部單元</option>
+      {% for book in books %}<optgroup label="第 {{ book }} 冊" data-book="{{ book }}">
+        {% for chapter in chapters if chapter.book == book %}<option value="{{ chapter.book }}:{{ chapter.unit }}" data-book="{{ chapter.book }}" {% if selected_book == chapter.book and selected_unit == chapter.unit %}selected{% endif %}>第 {{ chapter.unit }} 單元 · {{ chapter.unit_name }}</option>{% endfor %}
+      </optgroup>{% endfor %}
+    </select>
+    <button type="submit">瀏覽</button>
+  </form>
+  {% if error_message %}<p class="alert" role="alert">{{ error_message }}</p>{% endif %}
+</section>
+
+{% if submitted and not error_message %}
+<section class="results-section" aria-live="polite">
+  <div class="results-heading">
+    <div><p class="eyebrow">搜尋結果</p><h2>{% if query %}「{{ query }}」{% endif %}找到 <span>{{ results|length }}</span> 個詞</h2></div>
+    <p class="result-hint">點卡片看影片、慢放與動作說明</p>
+  </div>
+  {% if results %}
+  <div class="word-grid">{% for item in results %}{{ word_card(item) }}{% endfor %}</div>
+  {% else %}
+  <div class="empty-state">
+    <span class="empty-icon" aria-hidden="true">⌕</span>
+    <h3>暫時找不到「{{ query }}」</h3>
+    <p>目前只收錄教材中的 {{ total_count }} 個詞。可以試著縮短關鍵字（例如「早安」改成「早」），或從下方的學習章節瀏覽。</p>
+    <a class="button-link" href="{{ url_for('index') }}#chapters">瀏覽學習章節</a>
+  </div>
+  {% endif %}
+</section>
+{% endif %}
+
+<section class="chapter-section" id="chapters">
+  <div class="results-heading">
+    <div><p class="eyebrow">學習章節</p><h2>依教材單元學習</h2></div>
+    <a class="quiz-entry" href="{{ url_for('quiz_page') }}"><span class="quiz-entry-icon" aria-hidden="true">3′</span><span><strong>3 分鐘練習</strong><small>看手語影片，選出正確的詞</small></span><span class="arrow" aria-hidden="true">→</span></a>
+  </div>
+  {% for book in books %}
+  <h3 class="book-heading">第 {{ book }} 冊</h3>
+  <div class="chapter-grid">
+    {% for chapter in chapters if chapter.book == book %}
+    <a class="chapter-card" href="{{ url_for('unit_page', book=chapter.book, unit=chapter.unit) }}" data-chapter="{{ chapter.book }}:{{ chapter.unit }}">
+      <span>第 {{ chapter.unit }} 單元</span>
+      <h3>{{ chapter.unit_name }}</h3>
+      <small>{{ chapter.count }} 個詞</small>
+    </a>
+    {% endfor %}
+  </div>
+  {% endfor %}
+</section>
+
+<section class="review-log" id="review-log">
+  <div class="review-log-heading">
+    <div><p class="eyebrow">我的進度</p><h2>我的複習紀錄</h2></div>
+    <a class="quiz-primary review-quiz-link" id="review-quiz-link" href="{{ url_for('quiz_page', mode='review') }}" hidden>練習待複習的詞</a>
+  </div>
+  <p class="local-only">只儲存在這台裝置的瀏覽器</p>
+  <div id="review-list" class="review-list"><p class="review-empty">尚無紀錄。在詞彙頁按「加入複習」，或在練習中答錯的詞，都會出現在這裡。</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,20 @@
+{% macro review_buttons(item) -%}
+<div class="card-actions" role="group" aria-label="{{ item.word }} 的學習狀態">
+  <button type="button" class="review-action" aria-pressed="false" data-review-id="{{ item.id }}" data-review-word="{{ item.word }}" data-review-status="review" data-label="加入複習" data-active-label="✓ 待複習">加入複習</button>
+  <button type="button" class="review-action quiet" aria-pressed="false" data-review-id="{{ item.id }}" data-review-word="{{ item.word }}" data-review-status="learned" data-label="標為已熟悉" data-active-label="✓ 已熟悉">標為已熟悉</button>
+</div>
+{%- endmacro %}
+
+{% macro word_card(item, show_unit=true) -%}
+<article class="word-card">
+  <a class="card-link" href="{{ url_for('vocabulary_detail', vocabulary_id=item.id) }}">
+    {% if show_unit %}<span class="unit-tag">第 {{ item.book }} 冊 · {{ item.unit_name }}</span>{% endif %}
+    {% if item.image_path %}<span class="word-image word-image-box"><span class="image-crop" style="{{ image_crop(item) }}"><img class="textbook-image" src="{{ url_for('media', filename=item.image_path) }}" alt="{{ item.word }} 教材圖解" loading="lazy"></span></span>{% else %}<div class="word-image image-placeholder" aria-hidden="true">{{ item.word[:1] }}</div>{% endif %}
+    <div class="card-title"><h3><span class="word-name">{{ item.word }}</span></h3>{% if item.video_path %}<span class="video-cue"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg>看手語影片</span>{% endif %}</div>
+    {% if item.aliases %}<p class="aliases">也可搜尋：{{ item.aliases }}</p>{% endif %}
+    <p class="description">{{ item.description }}</p>
+    <span class="card-cta">{% if item.video_path %}看影片示範與動作說明{% else %}看動作說明與圖解{% endif %} <span aria-hidden="true">→</span></span>
+  </a>
+  {{ review_buttons(item) }}
+</article>
+{%- endmacro %}

@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% from "_macros.html" import review_buttons %}
+{% block title %}{{ item.word }}｜臺灣手語｜掌心有語{% endblock %}
+{% block main_class %}shell detail-shell{% endblock %}
+{% block content %}
+<nav class="crumb" aria-label="目前位置">
+  <a href="{{ url_for('index') }}#chapters">學習章節</a><span aria-hidden="true">/</span>
+  <a href="{{ url_for('unit_page', book=item.book, unit=item.unit) }}">第 {{ item.book }} 冊 · {{ item.unit_name }}</a><span aria-hidden="true">/</span>{{ item.word }}
+</nav>
+<article class="detail-main">
+  <header class="detail-header">
+    <div>
+      <p class="eyebrow">第 {{ item.book }} 冊 · 第 {{ item.unit }} 單元 · 本單元第 {{ position }} / {{ unit_total }} 個詞</p>
+      <h1>{{ item.word }}</h1>
+      {% if item.aliases %}<p class="detail-alias">也可以說：{{ item.aliases }}</p>{% endif %}
+    </div>
+    {{ review_buttons(item) }}
+  </header>
+
+  <section class="player" aria-label="{{ item.word }} 手語示範影片">
+    <div class="video-frame">
+      {% if item.video_path %}
+      {% set timing = video_timing(item) %}
+      <video data-learning-video data-start="{{ timing.start }}"{% if timing.end %} data-end="{{ timing.end }}"{% endif %} playsinline preload="metadata" aria-describedby="sign-description">
+        <source src="{{ url_for('media', filename=item.video_path) }}#t={{ timing.start }}" type="video/mp4">
+        您的瀏覽器不支援影片播放。
+      </video>
+      {% else %}<div class="media-empty">目前沒有可播放的影片，請參考下方圖解。</div>{% endif %}
+    </div>
+    {% if item.video_path %}
+    <div class="player-tools" data-player-tools>
+      <div class="tool-group" role="group" aria-label="播放速度">
+        <span class="tool-label">速度</span>
+        <button type="button" class="tool" data-speed="0.5">0.5×</button>
+        <button type="button" class="tool" data-speed="0.75">0.75×</button>
+        <button type="button" class="tool" data-speed="1">1×</button>
+      </div>
+      <div class="tool-group">
+        <button type="button" class="tool" data-action="play">▶ 播放</button>
+        <button type="button" class="tool" data-action="replay">↺ 重播</button>
+        <button type="button" class="tool" data-action="loop" aria-pressed="false">⟳ 循環播放</button>
+        <button type="button" class="tool" data-action="mirror" aria-pressed="false">⇋ 鏡像</button>
+      </div>
+    </div>
+    <p class="player-tip">小提示：開啟「鏡像」後，畫面會像照鏡子一樣左右翻轉，方便你直接跟著比。</p>
+    {% endif %}
+  </section>
+
+  <section class="detail-body">
+    {% if item.image_path %}
+    <figure class="detail-image">
+      <span class="detail-image-box"><span class="image-crop" style="{{ image_crop(item) }}"><img class="textbook-image" src="{{ url_for('media', filename=item.image_path) }}" alt="{{ item.word }} 教材圖解，紅色箭頭表示移動方向"></span></span>
+      <figcaption>教材圖解（紅色箭頭是移動方向）</figcaption>
+    </figure>
+    {% endif %}
+    <div class="detail-description">
+      <h2>動作說明</h2>
+      <p id="sign-description">{{ item.description or '教材未提供描述。' }}</p>
+      <details class="source-details">
+        <summary>教材出處</summary>
+        <dl>
+          {% if item.image_source %}<dt>圖解</dt><dd>{{ item.image_source }}{% if item.pdf_page %}，PDF 第 {{ item.pdf_page }} 頁{% endif %}</dd>{% endif %}
+          {% if item.video_source %}<dt>影片</dt><dd>{{ item.video_source }}{% if item.start_time %}（{{ item.start_time }}–{{ item.end_time }} 秒）{% endif %}</dd>{% endif %}
+          <dt>覆核狀態</dt><dd>動作描述待教師覆核</dd>
+        </dl>
+      </details>
+    </div>
+  </section>
+</article>
+
+<nav class="pager" aria-label="同單元切換詞彙">
+  {% if previous_word %}<a class="pager-link" href="{{ url_for('vocabulary_detail', vocabulary_id=previous_word.id) }}" rel="prev"><small>← 上一個詞</small>{{ previous_word.word }}</a>{% else %}<a class="pager-link" href="{{ url_for('unit_page', book=item.book, unit=item.unit) }}"><small>← 回到單元</small>{{ item.unit_name }}</a>{% endif %}
+  {% if next_word %}<a class="pager-link next" href="{{ url_for('vocabulary_detail', vocabulary_id=next_word.id) }}" rel="next"><small>下一個詞 →</small>{{ next_word.word }}</a>{% else %}<a class="pager-link next" href="{{ url_for('quiz_page') }}"><small>本單元看完了 →</small>去做 3 分鐘練習</a>{% endif %}
+</nav>
+
+{% if related %}
+<section class="related">
+  <h2>同單元的其他詞</h2>
+  <div class="chips">{% for row in related %}<a href="{{ url_for('vocabulary_detail', vocabulary_id=row.id) }}">{{ row.word }}</a>{% endfor %}</div>
+</section>
+{% endif %}
+{% endblock %}

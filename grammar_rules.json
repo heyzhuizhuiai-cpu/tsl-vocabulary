@@ -1,0 +1,565 @@
+{
+ "source": "臺灣手語教材-搜尋網 句型列表 https://tslcopus.deaf.com.tw/TSLsyntaxList.php （第 9–12 冊，共 40 個句型）",
+ "retrieved": "2026-12-11",
+ "note": "meaning 與 formula 照原網頁抄錄（含原文的「人十喜歡」）。triggers 是本站自訂、用來判斷句子可能用到哪個句型的中文關鍵字；reorder 只用在句型公式明確把某個詞放到句尾的句型。",
+ "rules": [
+  {
+   "id": "S09011",
+   "book": 9,
+   "unit": 1,
+   "number": 1,
+   "meaning": "某人沒有意願做某事的表達方式。",
+   "formula": "人＋做某事＋不。",
+   "triggers": [
+    "不想",
+    "不要",
+    "不"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09011",
+   "reorder": {
+    "marker": [
+     "不想",
+     "不要",
+     "不"
+    ],
+    "gloss": "不"
+   }
+  },
+  {
+   "id": "S09012",
+   "book": 9,
+   "unit": 1,
+   "number": 2,
+   "meaning": "某人做不成某事的表達方式。",
+   "formula": "某事＋人＋做＋不成。",
+   "triggers": [
+    "做不成",
+    "不成"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09012"
+  },
+  {
+   "id": "S09021",
+   "book": 9,
+   "unit": 2,
+   "number": 1,
+   "meaning": "幫某人做某事的表達方式。",
+   "formula": "人+幫某人+做某事。",
+   "triggers": [
+    "幫忙",
+    "幫"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09021"
+  },
+  {
+   "id": "S09022",
+   "book": 9,
+   "unit": 2,
+   "number": 2,
+   "meaning": "某人心情狀態及程度的表達方式。",
+   "formula": "人+情緒詞+程度副詞。",
+   "triggers": [
+    "非常",
+    "很",
+    "有點"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09022"
+  },
+  {
+   "id": "S09031",
+   "book": 9,
+   "unit": 3,
+   "number": 1,
+   "meaning": "某人叮嚀另一人一定要做某事的表達方式。",
+   "formula": "另一人＋某人＋叮嚀(另一人)＋做某事＋要(確定的表情)。",
+   "triggers": [
+    "叮嚀",
+    "一定要"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09031"
+  },
+  {
+   "id": "S09032",
+   "book": 9,
+   "unit": 3,
+   "number": 2,
+   "meaning": "某人照顧另一人的表達方式。",
+   "formula": "被照顧者+照顧者+動作。",
+   "triggers": [
+    "照顧"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09032"
+  },
+  {
+   "id": "S09041",
+   "book": 9,
+   "unit": 4,
+   "number": 1,
+   "meaning": "詢問他人是否有意願去做某事的表達方式。",
+   "formula": "人＋去＋做某事＋好不好？",
+   "triggers": [
+    "好不好"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09041"
+  },
+  {
+   "id": "S09042",
+   "book": 9,
+   "unit": 4,
+   "number": 2,
+   "meaning": "詢問對方是否允許做某事的表達方式。",
+   "formula": "人＋做某事＋可以？",
+   "triggers": [
+    "可不可以",
+    "可以"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09042",
+   "reorder": {
+    "marker": [
+     "可不可以",
+     "可以"
+    ],
+    "gloss": "可以？",
+    "absorb": [
+     "嗎"
+    ]
+   }
+  },
+  {
+   "id": "S09051",
+   "book": 9,
+   "unit": 5,
+   "number": 1,
+   "meaning": "沒有辦法做某事的表達方法。",
+   "formula": "人/動物＋做某事＋沒有辦法。",
+   "triggers": [
+    "沒有辦法",
+    "沒辦法"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09051",
+   "reorder": {
+    "marker": [
+     "沒有辦法",
+     "沒辦法"
+    ],
+    "gloss": "沒有辦法"
+   }
+  },
+  {
+   "id": "S09052",
+   "book": 9,
+   "unit": 5,
+   "number": 2,
+   "meaning": "陪某人去做某事的表達方法。",
+   "formula": "受陪者＋陪人者＋陪(某人)去＋做某事。",
+   "triggers": [
+    "陪"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S09052"
+  },
+  {
+   "id": "S10011",
+   "book": 10,
+   "unit": 1,
+   "number": 1,
+   "meaning": "邀請他人做某事的表達方式。",
+   "formula": "邀請者+被邀請者+(邀請者)邀請(被邀請者)+做某事。",
+   "triggers": [
+    "邀請"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10011"
+  },
+  {
+   "id": "S10012",
+   "book": 10,
+   "unit": 1,
+   "number": 2,
+   "meaning": "某人做某事的肯定程度的表達方式。",
+   "formula": "某人+去+做某事+肯定程度。",
+   "triggers": [
+    "一定",
+    "肯定",
+    "應該",
+    "可能"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10012"
+  },
+  {
+   "id": "S10021",
+   "book": 10,
+   "unit": 2,
+   "number": 1,
+   "meaning": "某人想買某物的表達方式。",
+   "formula": "物+人+想+買。",
+   "triggers": [
+    "想買",
+    "買"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10021"
+  },
+  {
+   "id": "S10022",
+   "book": 10,
+   "unit": 2,
+   "number": 2,
+   "meaning": "某人對某事物感覺的表達方式。",
+   "formula": "人+覺得+事物+狀態。",
+   "triggers": [
+    "覺得"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10022"
+  },
+  {
+   "id": "S10031",
+   "book": 10,
+   "unit": 3,
+   "number": 1,
+   "meaning": "某人準備煮某物的表達方式。",
+   "formula": "人+某物+煮+準備。",
+   "triggers": [
+    "準備"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10031"
+  },
+  {
+   "id": "S10032",
+   "book": 10,
+   "unit": 3,
+   "number": 2,
+   "meaning": "贈送某人物品的表達方式。",
+   "formula": "接受禮物者+贈送禮物者+物品+(贈送禮物者)送(接受禮物者)。",
+   "triggers": [
+    "送給",
+    "送"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10032"
+  },
+  {
+   "id": "S10041",
+   "book": 10,
+   "unit": 4,
+   "number": 1,
+   "meaning": "某人從某處來的表達方式。",
+   "formula": "人+地點+來。",
+   "triggers": [
+    "來自"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10041"
+  },
+  {
+   "id": "S10042",
+   "book": 10,
+   "unit": 4,
+   "number": 2,
+   "meaning": "某人忘記或記得某事的表達方式。",
+   "formula": "事物＋人+忘記（記得）。",
+   "triggers": [
+    "忘記",
+    "忘了",
+    "記得"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10042"
+  },
+  {
+   "id": "S10051",
+   "book": 10,
+   "unit": 5,
+   "number": 1,
+   "meaning": "要人趕快做某事的表達方式。",
+   "formula": "做某事＋趕快！",
+   "triggers": [
+    "趕快",
+    "快點"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10051",
+   "reorder": {
+    "marker": [
+     "趕快",
+     "快點"
+    ],
+    "gloss": "趕快",
+    "needs_person": false
+   }
+  },
+  {
+   "id": "S10052",
+   "book": 10,
+   "unit": 5,
+   "number": 2,
+   "meaning": "同時做某事的表達方式。",
+   "formula": "人+做某事1+做某事2+做某事1+做某事2。",
+   "triggers": [
+    "一邊",
+    "同時"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S10052"
+  },
+  {
+   "id": "S11011",
+   "book": 11,
+   "unit": 1,
+   "number": 1,
+   "meaning": "急著去做某事的表達方式。",
+   "formula": "人＋著急＋去＋事物＋動作。",
+   "triggers": [
+    "著急",
+    "急著"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11011"
+  },
+  {
+   "id": "S11012",
+   "book": 11,
+   "unit": 1,
+   "number": 2,
+   "meaning": "在某地做某事的表達方式。",
+   "formula": "地點＋人＋事物＋動作。",
+   "triggers": [
+    "在"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11012"
+  },
+  {
+   "id": "S11021",
+   "book": 11,
+   "unit": 2,
+   "number": 1,
+   "meaning": "對某事物有興趣的表達方式。",
+   "formula": "人＋對於＋事物＋興趣＋有。",
+   "triggers": [
+    "興趣"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11021"
+  },
+  {
+   "id": "S11022",
+   "book": 11,
+   "unit": 2,
+   "number": 2,
+   "meaning": "在某日期做某事的表達方式。",
+   "formula": "日期＋人＋動作。",
+   "triggers": [
+    "星期",
+    "明天",
+    "今天",
+    "昨天"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11022"
+  },
+  {
+   "id": "S11031",
+   "book": 11,
+   "unit": 3,
+   "number": 1,
+   "meaning": "除了某事物之外還有某事物的表達方式。",
+   "formula": "事物＋之外，事物＋有＋一樣。",
+   "triggers": [
+    "之外",
+    "除了"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11031"
+  },
+  {
+   "id": "S11032",
+   "book": 11,
+   "unit": 3,
+   "number": 2,
+   "meaning": "以為某人是某身分或狀態，發現原來是某身分或狀態的表達方式。",
+   "formula": "人＋以為＋人＋身分或狀態，原來＋人＋身分或狀態。",
+   "triggers": [
+    "以為"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11032"
+  },
+  {
+   "id": "S11041",
+   "book": 11,
+   "unit": 4,
+   "number": 1,
+   "meaning": "狀態最高程度的表達方式。",
+   "formula": "人＋狀態＋最。",
+   "triggers": [
+    "最"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11041"
+  },
+  {
+   "id": "S11042",
+   "book": 11,
+   "unit": 4,
+   "number": 2,
+   "meaning": "如果不做某事，就做什麼的表達方式。",
+   "formula": "如果＋人+事物＋動作＋不，人＋動作。",
+   "triggers": [
+    "如果"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11042"
+  },
+  {
+   "id": "S11051",
+   "book": 11,
+   "unit": 5,
+   "number": 1,
+   "meaning": "對某人宣導/宣傳某事的表達方式。",
+   "formula": "人或事＋針對＋人＋宣傳＋事。",
+   "triggers": [
+    "宣傳",
+    "宣導"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11051"
+  },
+  {
+   "id": "S11052",
+   "book": 11,
+   "unit": 5,
+   "number": 2,
+   "meaning": "節日/生日日期的表達方式。",
+   "formula": "節日/生日＋日期。",
+   "triggers": [
+    "生日"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S11052"
+  },
+  {
+   "id": "S12011",
+   "book": 12,
+   "unit": 1,
+   "number": 1,
+   "meaning": "不管情況如何，某人都會做某事的表達方式。",
+   "formula": "情況1+情況2+不管，人＋動作。",
+   "triggers": [
+    "不管"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12011"
+  },
+  {
+   "id": "S12012",
+   "book": 12,
+   "unit": 1,
+   "number": 2,
+   "meaning": "某人是某身分或狀態而不是某身分或狀態的表達方式。",
+   "formula": "人＋身分或狀態＋是，身分或狀態＋不是。",
+   "triggers": [
+    "不是"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12012"
+  },
+  {
+   "id": "S12021",
+   "book": 12,
+   "unit": 2,
+   "number": 1,
+   "meaning": "喜歡各式各樣事物的表達方式。",
+   "formula": "事物＋各式各樣＋人十喜歡。",
+   "triggers": [
+    "各式各樣",
+    "各種"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12021"
+  },
+  {
+   "id": "S12022",
+   "book": 12,
+   "unit": 2,
+   "number": 2,
+   "meaning": "詢問誰做某事很厲害的表達方式。",
+   "formula": "做某事＋厲害＋誰?",
+   "triggers": [
+    "厲害"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12022"
+  },
+  {
+   "id": "S12031",
+   "book": 12,
+   "unit": 3,
+   "number": 1,
+   "meaning": "主受關係的表達方式。",
+   "formula": "受詞＋主詞＋(主詞)見到(受詞)＋動作或狀態。",
+   "triggers": [
+    "見到"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12031"
+  },
+  {
+   "id": "S12032",
+   "book": 12,
+   "unit": 3,
+   "number": 2,
+   "meaning": "來回重複做某動作的表達方式。",
+   "formula": "人或物＋表來回動作。",
+   "triggers": [
+    "來回",
+    "來來回回"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12032"
+  },
+  {
+   "id": "S12041",
+   "book": 12,
+   "unit": 4,
+   "number": 1,
+   "meaning": "某人從某時開始做某事的表達方式。",
+   "formula": "人＋時間＋動作＋開始。",
+   "triggers": [
+    "開始"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12041",
+   "reorder": {
+    "marker": [
+     "開始"
+    ],
+    "gloss": "開始"
+   }
+  },
+  {
+   "id": "S12042",
+   "book": 12,
+   "unit": 4,
+   "number": 2,
+   "meaning": "某人從來沒有做過某事的表達方式。",
+   "formula": "人＋動作＋從來沒有。",
+   "triggers": [
+    "從來沒有",
+    "從來沒",
+    "從沒"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12042",
+   "reorder": {
+    "marker": [
+     "從來沒有",
+     "從來沒",
+     "從沒"
+    ],
+    "gloss": "從來沒有",
+    "absorb": [
+     "過"
+    ]
+   }
+  },
+  {
+   "id": "S12051",
+   "book": 12,
+   "unit": 5,
+   "number": 1,
+   "meaning": "間隔多久時間做某事多少次的表達方式。",
+   "formula": "人＋動作＋時間＋次數。",
+   "triggers": [
+    "次"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12051"
+  },
+  {
+   "id": "S12052",
+   "book": 12,
+   "unit": 5,
+   "number": 2,
+   "meaning": "在某情況下將某事件/物改成某事件/物的表達方式。",
+   "formula": "某情況，某事件/物＋改＋某事件/物。",
+   "triggers": [
+    "改成"
+   ],
+   "url": "https://tslcopus.deaf.com.tw/TSLsyntaxshow.php?Sid=S12052"
+  }
+ ]
+}

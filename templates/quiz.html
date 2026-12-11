@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}3 分鐘練習｜掌心有語{% endblock %}
+{% block main_class %}shell quiz-shell{% endblock %}
+{% block content %}
+<div class="quiz-heading">
+  <p class="eyebrow">每日練習</p>
+  <h1>3 分鐘練習</h1>
+  <p>看手語影片，從四個選項中選出它代表的詞。影片左上角的字卡會先遮住，作答後再顯示答案和教材圖解。答錯的詞會自動加入複習紀錄。</p>
+</div>
+<section id="quiz-app" class="quiz-card" aria-live="polite">
+  <div class="quiz-loading"><span class="loading-dot"></span>正在準備今日練習…</div>
+</section>
+<section id="quiz-history" class="quiz-history">
+  <h2>本機練習紀錄</h2>
+  <p>練習紀錄只保存在這台裝置的瀏覽器。</p>
+  <div id="quiz-history-list"></div>
+</section>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='app.js') }}" defer></script><script src="{{ url_for('static', filename='quiz.js') }}" defer></script>{% endblock %}

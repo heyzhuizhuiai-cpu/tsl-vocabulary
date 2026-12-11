@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% from "_macros.html" import word_card %}
+{% block title %}{{ chapter.unit_name }}｜第 {{ chapter.book }} 冊第 {{ chapter.unit }} 單元｜掌心有語{% endblock %}
+{% block main_class %}shell detail-shell{% endblock %}
+{% block content %}
+<nav class="crumb" aria-label="目前位置"><a href="{{ url_for('index') }}#chapters">學習章節</a><span aria-hidden="true">/</span>第 {{ chapter.book }} 冊</nav>
+<p class="eyebrow">第 {{ chapter.book }} 冊 · 第 {{ chapter.unit }} 單元</p>
+<h1 class="unit-title">{{ chapter.unit_name }}</h1>
+<p class="unit-subtitle">共 {{ words|length }} 個詞。建議依序觀看，每個詞先用 0.5 倍速看清楚，再跟著比一次。</p>
+{% if words %}<a class="quiz-primary unit-start" href="{{ url_for('vocabulary_detail', vocabulary_id=words[0].id) }}">從第一個詞「{{ words[0].word }}」開始 →</a>{% endif %}
+<div class="word-grid unit-word-grid">{% for item in words %}{{ word_card(item, show_unit=false) }}{% endfor %}</div>
+<nav class="pager" aria-label="切換單元">
+  {% if previous_chapter %}<a class="pager-link" href="{{ url_for('unit_page', book=previous_chapter.book, unit=previous_chapter.unit) }}"><small>← 上一個單元</small>{{ previous_chapter.unit_name }}</a>{% else %}<span></span>{% endif %}
+  {% if next_chapter %}<a class="pager-link next" href="{{ url_for('unit_page', book=next_chapter.book, unit=next_chapter.unit) }}"><small>下一個單元 →</small>{{ next_chapter.unit_name }}</a>{% endif %}
+</nav>
+{% endblock %}
