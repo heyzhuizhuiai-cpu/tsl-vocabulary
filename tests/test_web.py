@@ -199,6 +199,17 @@ class WebFlowTests(unittest.TestCase):
         self.assertIn(row["video_source"], detail_page)  # 教材出處可追溯
         self.assertNotIn("verification_status", detail_page)
 
+    def test_next_word_button_is_right_below_the_video(self):
+        """使用者測試 U6、U7：「下一個詞」在頁面最下方，手機上不容易發現。"""
+        for index, row in enumerate(self.rows):
+            page = self.client.get(f"/vocabulary/{row['id']}").get_data(as_text=True)
+            self.assertEqual(1, page.count('class="player-next"'), row["word"])
+            self.assertLess(page.index('class="player-next"'), page.index("<h2>動作說明</h2>"))
+            following = self.rows[index + 1] if index + 1 < len(self.rows) else None
+            same_unit = following and (following["book"], following["unit"]) == (row["book"], row["unit"])
+            button = page[page.index('class="player-next"'):].split("</a>")[0]
+            self.assertIn(f"/vocabulary/{following['id']}" if same_unit else "去做 3 分鐘練習", button)
+
     def test_detail_has_learning_tools_and_unit_navigation(self):
         page = self.client.get("/vocabulary/B02-U02-W08").get_data(as_text=True)
         for text in ('data-speed="0.5"', 'data-action="mirror"', 'data-action="loop"', "上一個詞", "下一個詞",

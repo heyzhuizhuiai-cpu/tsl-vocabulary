@@ -42,6 +42,8 @@
         <button type="button" class="tool" data-action="mirror" aria-pressed="false">⇋ 鏡像</button>
       </div>
     </div>
+    {% if next_word %}<a class="player-next" href="{{ url_for('vocabulary_detail', vocabulary_id=next_word.id) }}" rel="next"><span>下一個詞：<strong>{{ next_word.word }}</strong></span><span aria-hidden="true">→</span></a>
+    {% else %}<a class="player-next" href="{{ url_for('quiz_page') }}"><span>本單元看完了，<strong>去做 3 分鐘練習</strong></span><span aria-hidden="true">→</span></a>{% endif %}
     <p class="player-tip">小提示：開啟「鏡像」後，畫面會像照鏡子一樣左右翻轉，方便你直接跟著比。</p>
     {% endif %}
   </section>

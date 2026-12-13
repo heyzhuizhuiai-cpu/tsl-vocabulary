@@ -237,15 +237,18 @@
       panel.append(list);
     }
     const actions = el('div', 'result-actions');
-    const again = el('button', 'quiz-primary', '再練習一次');
+    // 這次有答錯時，把「練習待複習的詞」放在第一個並當成主要按鈕（2026-12-14 使用者測試 U6、U7）
+    const reviewFirst = result.pending_review.length > 0 && reviewIds().length > 0;
+    const again = el('button', reviewFirst ? 'quiz-secondary' : 'quiz-primary', '再練習一次');
     again.type = 'button';
     again.addEventListener('click', () => startQuiz(false));
     actions.append(again);
     if (reviewIds().length) {
-      const review = el('button', 'quiz-secondary', '練習待複習的詞');
+      const review = el('button', reviewFirst ? 'quiz-primary' : 'quiz-secondary', '練習待複習的詞');
       review.type = 'button';
       review.addEventListener('click', () => startQuiz(true));
-      actions.append(review);
+      if (reviewFirst) actions.prepend(review);
+      else actions.append(review);
     }
     panel.append(actions);
     app.append(panel);

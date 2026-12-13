@@ -407,3 +407,9 @@ video.is-behind-canvas{opacity:0}
 .link-video:hover{text-decoration:underline}
 .token.is-link{text-align:left}
 .token.is-link>a.link-video{flex-direction:column;align-items:flex-start;gap:0;text-align:left}
+/* 影片控制列下方的「下一個詞」（2026-12-14 使用者測試後新增） */
+.player-next{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:48px;margin-top:12px;padding:8px 18px;border-radius:12px;background:var(--green);color:#fff;font:500 15px 'Noto Sans TC',sans-serif}
+.player-next strong{font-size:17px;font-weight:700}
+.player-next:hover{background:var(--green-dark)}
+.player-next:focus-visible{outline:3px solid #e0a03a;outline-offset:2px}
+@media(min-width:561px){.player-next{width:fit-content;min-width:260px;margin-left:auto}}

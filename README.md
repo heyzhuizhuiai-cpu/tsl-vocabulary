@@ -31,8 +31,8 @@ v1.1 的修改內容見 [`docs/修改紀錄_v1.1.md`](docs/修改紀錄_v1.1.md)
 | `tools/analyze_video_timing.py` | 重新產生 `video_timing.json`（需要 ffmpeg，新增或重剪影片後執行） |
 | `image_bounds.json` | 每張教材圖解真正有內容的範圍，網頁只顯示這一段（裁掉邊緣殘留） |
 | `tools/analyze_image_bounds.py` | 重新產生 `image_bounds.json`（需要 numpy、scipy、Pillow） |
-| `tests/` | 64 個自動化測試 |
-| `docs/` | 規劃、修改紀錄、系統測試表、資料卡、AI 協作紀錄、風險清單（使用者測試紀錄表在專案資料夾的 `05_使用者測試/`） |
+| `tests/` | 65 個自動化測試 |
+| `docs/` | 規劃、修改紀錄、系統測試表、資料卡、AI 協作紀錄、風險與限制（風險清單.md）（使用者測試紀錄表在專案資料夾的 `05_使用者測試/`） |
 
 ## 本機啟動
 
